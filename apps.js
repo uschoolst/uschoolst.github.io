@@ -25,6 +25,13 @@ const APPS = [
     color: ["#ff9a9e", "#fecfef"],
   },
   {
+    name: "竹北實驗學校地圖",
+    desc: "學校地圖歡迎大家可以看看喔~",
+    url: "./map",      // ← 改成你的專案資料夾／網址
+    icon: "🗺️",
+    color: ["#0066ff", "#7744FF"],
+  },
+  {
     name: "即將推出",
     desc: "更多功能準備中",
     url: "",
