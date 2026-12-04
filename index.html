@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>新竹縣立竹北實驗高級中等學校</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brand"></div>
+    <div class="now" id="now"></div>
+  </header>
+  <main>
+    <h1 id="h1"></h1>
+    <p class="sub" id="sub"></p>
+    <nav class="grid" id="grid" aria-label="專案列表"></nav>
+  </main>
+  <footer id="footer"></footer>
+  <script src="apps.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    document.title = SITE_TITLE;
+    $("brand").textContent = SITE_TITLE;
+    $("h1").textContent = SITE_TITLE;
+    $("sub").textContent = SITE_SUBTITLE;
+    $("footer").textContent = FOOTER_TEXT;
+
+    function tick() {
+      $("now").textContent = new Date().toLocaleString("zh-TW", {
+        month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false
+      });
+    }
+    tick(); setInterval(tick, 15000);
+
+    const bg = c => Array.isArray(c) ? `linear-gradient(145deg, ${c[0]}, ${c[1]})` : (c || "#8e8e93");
+    const isImg = s => /\.(png|jpe?g|svg|webp|gif)$/i.test(s) || /^https?:\/\//.test(s);
+    APPS.forEach(app => {
+      const a = document.createElement("a");
+      a.className = "app" + (app.url ? "" : " soon");
+      if (app.url) {
+        a.href = app.url;
+        if (app.newTab) { a.target = "_blank"; a.rel = "noopener"; }
+      } else {
+        a.setAttribute("aria-disabled", "true");
+        a.addEventListener("click", e => e.preventDefault());
+      }
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      tile.style.background = bg(app.color);
+      if (app.icon && isImg(app.icon)) {
+        const img = document.createElement("img");
+        img.src = app.icon; img.alt = "";
+        tile.appendChild(img);
+      } else {
+        tile.textContent = app.icon || "📱";
+      }
+      const info = document.createElement("div");
+      info.className = "info";
+      const name = document.createElement("div");
+      name.className = "name"; name.textContent = app.name;
+      info.appendChild(name);
+      if (app.desc) {
+        const d = document.createElement("div");
+        d.className = "desc"; d.textContent = app.desc;
+        info.appendChild(d);
+      }
+      a.append(tile, info);
+      $("grid").appendChild(a);
+    });
+  </script>
+</body>
+</html>
