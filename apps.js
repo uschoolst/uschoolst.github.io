@@ -13,7 +13,7 @@ const APPS = [
   {
     name: "打掃工作檢查表",
     desc: "各班打掃區域與工作項目檢查",
-    url: "./uschool.st_clean",   // ← 改成你的專案資料夾／網址
+    url: "./uschoolst_clean",   // ← 改成你的專案資料夾／網址
     icon: "🧹",
     color: ["#43e97b", "#38f9d7"],
   },
